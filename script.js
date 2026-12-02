@@ -26,8 +26,8 @@ const PROJETOS = [
     desc: "ERP web para uma microempresa real de reparos elétricos em caminhões e vans. Cadastro de clientes, veículos, peças e serviços, ordens de serviço com painel de revisão e exportação em PDF. Banco MySQL com 9 tabelas. Apresentado no XIX Workshop da FATEC Campinas.",
     stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     links: [
-      { rotulo: "Ver demo", url: "https://poc-tolltech.devfatec-campinas.com.br" },
-      { rotulo: "Site Tool & Tech", url: "https://tolltech.devfatec-campinas.com.br" },
+      { rotulo: "Ver demo", url: "https://nexus-sistem-hub.vercel.app/" },
+      { rotulo: "Site Tool & Tech", url: "https://tool-tech-51.vercel.app/" },
     ] },
   { tag: "Front-End / E-commerce", img: "assets/img/proj-kart.jpg",
     titulo: "Kart to Top",
@@ -58,17 +58,17 @@ const DADOS_EM_OBRAS = [
 
 // Galeria "Dentro e fora da tela". cat: tech | esporte | palco
 const GALERIA = [
-  { src: "agis-hpe-2.jpg", cat: "tech",    alt: "Gabriel no workshop Modernização da Virtualização, Agis e HPE", leg: "Workshop Agis × HPE" },
-  { src: "workshop-equipe.jpg", cat: "tech", alt: "Equipe no palco do XIX Workshop da FATEC Campinas", leg: "XIX Workshop · FATEC" },
-  { src: "corrida.jpg", cat: "esporte",  alt: "Treino de corrida em grupo", leg: "Treino de corrida" },
-  { src: "hpe-neon.jpg", cat: "tech",    alt: "Letreiro neon da HPE", leg: "HPE" },
-  { src: "quadra-02.jpg", cat: "esporte", alt: "Gabriel em posição de recepção na quadra", leg: "Pronto para o saque" },
-  { src: "agis-hpe-1.jpg", cat: "tech",  alt: "Gabriel assistindo à palestra do workshop Agis e HPE", leg: "Modernização da Virtualização" },
-  { src: "parque.jpg", cat: "palco",     alt: "Salto e chute alto em um parque", leg: "Movimento" },
-  { src: "equipe-fatec.jpg", cat: "tech", alt: "Equipe de amigos na FATEC Campinas", leg: "Equipe · FATEC" },
-  { src: "quadra-03.jpg", cat: "esporte", alt: "Gabriel em quadra com a bola", leg: "Em quadra" },
-  { src: "quadra-01.jpg", cat: "esporte", alt: "Gabriel em quadra, camisa 9", leg: "Camisa 9" },
-  { src: "palco.jpg", cat: "palco",      alt: "Apresentação no palco", leg: "Palco" },
+  { src: "assets/img/agis-hpe-2.jpg", cat: "tech",    alt: "Gabriel no workshop Modernização da Virtualização, Agis e HPE", leg: "Workshop Agis × HPE" },
+  { src: "assets/img/workshop-equipe.jpg", cat: "tech", alt: "Equipe no palco do XIX Workshop da FATEC Campinas", leg: "XIX Workshop · FATEC" },
+  { src: "assets/img/corrida.jpg", cat: "esporte",  alt: "Treino de corrida em grupo", leg: "Treino de corrida" },
+  { src: "assets/img/hpe-neon.jpg", cat: "tech",    alt: "Letreiro neon da HPE", leg: "HPE" },
+  { src: "assets/img/quadra-02.jpg", cat: "esporte", alt: "Gabriel em posição de recepção na quadra", leg: "Pronto para o saque" },
+  { src: "assets/img/agis-hpe-1.jpg", cat: "tech",  alt: "Gabriel assistindo à palestra do workshop Agis e HPE", leg: "Modernização da Virtualização" },
+  { src: "assets/img/parque.jpg", cat: "palco",     alt: "Salto e chute alto em um parque", leg: "Movimento" },
+  { src: "assets/img/equipe-fatec.jpg", cat: "tech", alt: "Equipe de amigos na FATEC Campinas", leg: "Equipe · FATEC" },
+  { src: "assets/img/quadra-03.jpg", cat: "esporte", alt: "Gabriel em quadra com a bola", leg: "Em quadra" },
+  { src: "assets/img/quadra-01.jpg", cat: "esporte", alt: "Gabriel em quadra, camisa 9", leg: "Camisa 9" },
+  { src: "assets/img/palco.jpg", cat: "palco",      alt: "Apresentação no palco", leg: "Palco" },
 ];
 
 // Cards "Em obras..." exibidos enquanto PROJETOS estiver vazio
@@ -145,8 +145,8 @@ function renderProjetos() {
 /* ---- Galeria com filtro ---- */
 function renderGaleria() {
   $("#masonry").innerHTML = GALERIA.map(g => `
-    <button class="m-item" data-cat="${g.cat}" data-src="assets/img/${g.src}">
-      <img src="assets/img/${g.src}" alt="${esc(g.alt)}" loading="lazy">
+    <button class="m-item" data-cat="${g.cat}" data-src="${g.src}">
+      <img src="${g.src}" alt="${esc(g.alt)}" loading="lazy">
       <span>${esc(g.leg)}</span>
     </button>`).join("");
 
