@@ -10,14 +10,66 @@ const SKILLS = [
     icone: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>' },
   { nome: "JavaScript", nivel: 80, desc: "Interatividade, lógica de front-end e consumo de dados.",
     icone: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' },
-  { nome: "Python",     nivel: 88, desc: "Automação, processamento de dados e sistemas.",
+  { nome: "Python",     nivel: 88, desc: "Automação, processamento de dados, sistemas e jogos com Pygame.",
     icone: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
+  { nome: "Power BI",   nivel: 75, desc: "Dashboards, medidas e indicadores para apoiar decisões.",
+    icone: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>' },
+  { nome: "SQL / MySQL", nivel: 70, desc: "Modelagem de tabelas e consultas (ex.: banco do Nexus HUB).",
+    icone: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
 ];
 
-// Quando tiver projetos reais, adicione-os aqui. Exemplo:
-// { tag: "Automação / Python", titulo: "Sistema de Gestão", desc: "Descrição curta.",
-//   links: [{ rotulo: "Código", url: "https://github.com/..." }, { rotulo: "Demo", url: "https://..." }] }
-const PROJETOS = [];
+// Projetos exibidos na seção "Partidas jogadas".
+// Para adicionar o link do código, inclua { rotulo: "Código", url: "https://github.com/..." } em links.
+const PROJETOS = [
+  { destaque: true, tag: "Sistema / ERP Web", img: "assets/img/proj-nexus.jpg",
+    titulo: "Nexus HUB",
+    desc: "ERP web para uma microempresa real de reparos elétricos em caminhões e vans. Cadastro de clientes, veículos, peças e serviços, ordens de serviço com painel de revisão e exportação em PDF. Banco MySQL com 9 tabelas. Apresentado no XIX Workshop da FATEC Campinas.",
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    links: [
+      { rotulo: "Ver demo", url: "https://poc-tolltech.devfatec-campinas.com.br" },
+      { rotulo: "Site Tool & Tech", url: "https://tolltech.devfatec-campinas.com.br" },
+    ] },
+  { tag: "Front-End / E-commerce", img: "assets/img/proj-kart.jpg",
+    titulo: "Kart to Top",
+    desc: "Loja virtual de automobilismo e kartismo em HTML, CSS e JavaScript puros. Catálogo gerado dinamicamente, filtros por categoria, busca, ofertas relâmpago com timer, favoritos e carrinho em tempo real. Layout responsivo.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    links: [{ rotulo: "Ver online", url: "https://kart-to-top-e-commerce.vercel.app/" }] },
+  { tag: "Jogo / Python", img: "assets/img/proj-harvest.jpg",
+    titulo: "Harvest Defense",
+    desc: "Tower defense de fazenda em Pygame: ondas de monstros, seis heróis com poderes, árvore de habilidades, ranking, perfis locais e três níveis de dificuldade. Mais de 3,6 mil linhas de Python.",
+    stack: ["Python", "Pygame"],
+    links: [] },
+  { tag: "Game Jam / Python", img: "assets/img/proj-guarabyte.jpg",
+    titulo: "GuaráByte: Protocolo ODS",
+    desc: "Jogo de digitação criado em equipe de quatro na Game Jam FATEC Campinas 2025. Um lobo-guará digital depura vírus em quatro fases, cada uma ligada a um ODS (4, 9, 10 e 11), com cutscenes e chefão.",
+    stack: ["Python", "Pygame"],
+    links: [] },
+];
+
+// Power BI / Dados: adicione seus relatórios aqui. Enquanto estiver vazio, aparece "Em obras...".
+// { tag: "Power BI", titulo: "Painel de ...", desc: "O que mostra e que decisão apoiou.",
+//   img: "assets/img/dashboard.jpg", stack: ["Power BI", "DAX", "SQL"],
+//   links: [{ rotulo: "Ver relatório", url: "https://..." }] }
+const DADOS = [];
+const DADOS_EM_OBRAS = [
+  { tag: "Power BI / Dashboard" },
+  { tag: "Python / Tratamento de dados" },
+];
+
+// Galeria "Dentro e fora da tela". cat: tech | esporte | palco
+const GALERIA = [
+  { src: "agis-hpe-2.jpg", cat: "tech",    alt: "Gabriel no workshop Modernização da Virtualização, Agis e HPE", leg: "Workshop Agis × HPE" },
+  { src: "workshop-equipe.jpg", cat: "tech", alt: "Equipe no palco do XIX Workshop da FATEC Campinas", leg: "XIX Workshop · FATEC" },
+  { src: "corrida.jpg", cat: "esporte",  alt: "Treino de corrida em grupo", leg: "Treino de corrida" },
+  { src: "hpe-neon.jpg", cat: "tech",    alt: "Letreiro neon da HPE", leg: "HPE" },
+  { src: "quadra-02.jpg", cat: "esporte", alt: "Gabriel em posição de recepção na quadra", leg: "Pronto para o saque" },
+  { src: "agis-hpe-1.jpg", cat: "tech",  alt: "Gabriel assistindo à palestra do workshop Agis e HPE", leg: "Modernização da Virtualização" },
+  { src: "parque.jpg", cat: "palco",     alt: "Salto e chute alto em um parque", leg: "Movimento" },
+  { src: "equipe-fatec.jpg", cat: "tech", alt: "Equipe de amigos na FATEC Campinas", leg: "Equipe · FATEC" },
+  { src: "quadra-03.jpg", cat: "esporte", alt: "Gabriel em quadra com a bola", leg: "Em quadra" },
+  { src: "quadra-01.jpg", cat: "esporte", alt: "Gabriel em quadra, camisa 9", leg: "Camisa 9" },
+  { src: "palco.jpg", cat: "palco",      alt: "Apresentação no palco", leg: "Palco" },
+];
 
 // Cards "Em obras..." exibidos enquanto PROJETOS estiver vazio
 const EM_OBRAS = [
@@ -48,29 +100,60 @@ function renderSkills() {
     </article>`).join("");
 }
 
-/* ---- Projetos ---- */
-function renderProjetos() {
-  const lista = PROJETOS.length ? PROJETOS : EM_OBRAS;
-  $("#cards").innerHTML = lista.map(p => {
-    if (!PROJETOS.length) {
-      return `
-        <article class="card soon reveal">
-          <span class="chip">${p.tag}</span>
-          <h3>Em obras...</h3>
-          <p>Novo projeto sendo preparado no vestiário.</p>
-          <div class="build"><small><span>Carregando</span><span>em breve</span></small>
-            <div class="bar"><i></i></div></div>
-        </article>`;
-    }
-    const links = (p.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.rotulo}</a>`).join("");
-    return `
-      <article class="card reveal">
-        <span class="chip">${p.tag}</span>
-        <h3>${p.titulo}</h3>
-        <p>${p.desc}</p>
+/* ---- Projetos e Dados (cards) ---- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function cardHTML(p) {
+  const chips = (p.stack || []).map(t => `<li>${esc(t)}</li>`).join("");
+  const links = (p.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.rotulo)} ↗</a>`).join("");
+  return `
+    <article class="card ${p.destaque ? "featured" : ""} reveal">
+      ${p.img ? `<div class="card-img"><img src="${esc(p.img)}" alt="Captura de tela do projeto ${esc(p.titulo)}" loading="lazy"></div>` : ""}
+      <div class="card-body">
+        <span class="chip">${esc(p.tag)}</span>
+        <h3>${esc(p.titulo)}</h3>
+        <p>${esc(p.desc)}</p>
+        ${chips ? `<ul class="stack">${chips}</ul>` : ""}
         ${links ? `<div class="links">${links}</div>` : ""}
-      </article>`;
-  }).join("");
+      </div>
+    </article>`;
+}
+
+function emObrasHTML(p, texto) {
+  return `
+    <article class="card soon reveal">
+      <div class="card-body">
+        <span class="chip">${esc(p.tag)}</span>
+        <h3>Em obras...</h3>
+        <p>${texto}</p>
+        <div class="build"><small><span>Carregando</span><span>em breve</span></small>
+          <div class="bar"><i></i></div></div>
+      </div>
+    </article>`;
+}
+
+function renderProjetos() {
+  $("#cards").innerHTML = PROJETOS.length
+    ? PROJETOS.map(cardHTML).join("")
+    : EM_OBRAS.map(p => emObrasHTML(p, "Novo projeto sendo preparado no vestiário.")).join("");
+
+  $("#bi").innerHTML = DADOS.length
+    ? DADOS.map(cardHTML).join("")
+    : DADOS_EM_OBRAS.map(p => emObrasHTML(p, "Relatório sendo montado. Em breve, o painel completo.")).join("");
+}
+
+/* ---- Galeria com filtro ---- */
+function renderGaleria() {
+  $("#masonry").innerHTML = GALERIA.map(g => `
+    <button class="m-item" data-cat="${g.cat}" data-src="assets/img/${g.src}">
+      <img src="assets/img/${g.src}" alt="${esc(g.alt)}" loading="lazy">
+      <span>${esc(g.leg)}</span>
+    </button>`).join("");
+
+  $$(".filters button").forEach(b => b.addEventListener("click", () => {
+    $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
+    $$(".m-item").forEach(it => it.classList.toggle("hide", b.dataset.f !== "all" && it.dataset.cat !== b.dataset.f));
+  }));
 }
 
 /* ---- Contador animado ---- */
@@ -160,14 +243,16 @@ function iniciarGlow() {
   }, { passive: true });
 }
 
-/* ---- Lightbox da galeria ---- */
+/* ---- Lightbox (qualquer elemento com data-src) ---- */
 function iniciarLightbox() {
   const box = $("#lightbox"), img = $("img", box);
-  $$(".shot").forEach(b => b.addEventListener("click", () => {
-    img.src = b.dataset.src;
-    img.alt = $("img", b).alt;
+  document.addEventListener("click", e => {
+    const alvo = e.target.closest("[data-src]");
+    if (!alvo) return;
+    img.src = alvo.dataset.src;
+    img.alt = $("img", alvo)?.alt || "";
     box.hidden = false;
-  }));
+  });
   box.addEventListener("click", () => box.hidden = true);
   addEventListener("keydown", e => { if (e.key === "Escape") box.hidden = true; });
 }
@@ -177,6 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#year").textContent = new Date().getFullYear();
   renderSkills();
   renderProjetos();
+  renderGaleria();
   iniciarNav();
   iniciarGlow();
   iniciarLightbox();

@@ -24,7 +24,9 @@
     <a href="#inicio">Início</a>
     <a href="#sobre">Sobre</a>
     <a href="#playbook">Playbook</a>
+    <a href="#dados">Dados</a>
     <a href="#projetos">Projetos</a>
+    <a href="#galeria">Galeria</a>
     <a href="#contato" class="cta">Contato</a>
   </nav>
 </header>
@@ -111,11 +113,11 @@
         </div>
       </div>
 
-      <div class="gallery reveal" id="gallery">
+      <div class="gallery reveal">
         <button class="shot tall" data-src="assets/img/ataque.jpg"><img src="assets/img/ataque.jpg" alt="Gabriel no ataque, no alto da rede" loading="lazy"></button>
+        <button class="shot" data-src="assets/img/areia.jpg"><img src="assets/img/areia.jpg" alt="Gabriel e parceira de vôlei de areia, Parceiros da Areia" loading="lazy"></button>
         <button class="shot" data-src="assets/img/camisa9.jpg"><img src="assets/img/camisa9.jpg" alt="Gabriel de costas, camisa 9" loading="lazy"></button>
-        <button class="shot" data-src="assets/img/quadra-03.jpg"><img src="assets/img/quadra-03.jpg" alt="Gabriel em quadra com a bola" loading="lazy"></button>
-        <button class="shot wide" data-src="assets/img/palco.jpg"><img src="assets/img/palco.jpg" alt="Gabriel no palco em uma apresentação" loading="lazy"><span>Fora da quadra: palco</span></button>
+        <button class="shot wide" data-src="assets/img/workshop-apresentando.jpg"><img src="assets/img/workshop-apresentando.jpg" alt="Gabriel apresentando no XIX Workshop da FATEC Campinas" loading="lazy"><span>Apresentando o Nexus HUB · FATEC</span></button>
       </div>
     </div>
 
@@ -123,7 +125,7 @@
     <div class="scoreboard reveal">
       <div><b data-count="4">0</b><span>Linguagens-base</span></div>
       <div><b data-count="9">0</b><span>Camisa</span></div>
-      <div><b data-count="100">0</b><span>% de foco</span></div>
+      <div><b data-count="4">0</b><span>Projetos no portfólio</span></div>
       <div><b>∞</b><span>Ciclos de evolução</span></div>
     </div>
   </div>
@@ -142,16 +144,59 @@
   </div>
 </section>
 
+<!-- ============ DADOS & POWER BI ============ -->
+<section class="sec" id="dados">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="kicker">03 / Analytics</span>
+      <h2>Dados que viram <em>decisão</em></h2>
+      <p>Dashboards, indicadores e leitura de jogo: do dado bruto ao placar que orienta o próximo lance.</p>
+    </header>
+
+    <div class="pipeline reveal" aria-label="Fluxo de dados">
+      <div class="step"><b>01</b><h3>Fonte</h3><p>Planilhas, bancos SQL e sistemas</p></div>
+      <i aria-hidden="true">→</i>
+      <div class="step"><b>02</b><h3>Tratamento</h3><p>Limpeza e automação com Python</p></div>
+      <i aria-hidden="true">→</i>
+      <div class="step"><b>03</b><h3>Modelo</h3><p>Relações, medidas e regras de negócio</p></div>
+      <i aria-hidden="true">→</i>
+      <div class="step hot"><b>04</b><h3>Power BI</h3><p>Dashboards e relatórios interativos</p></div>
+    </div>
+
+    <div class="bi-grid" id="bi"><!-- gerado por script.js (array DADOS) --></div>
+  </div>
+</section>
+
 <!-- ============ PROJETOS ============ -->
 <section class="sec" id="projetos">
   <div class="wrap">
     <header class="sec-head reveal">
-      <span class="kicker">03 / Conquistas</span>
+      <span class="kicker">04 / Conquistas</span>
       <h2>Partidas <em>jogadas</em></h2>
-      <p>Meu histórico de projetos está sendo montado. Em breve, o placar completo.</p>
+      <p>Sistemas, jogos e interfaces que saíram do papel. Cada um com stack, desafio e resultado.</p>
     </header>
 
     <div class="cards" id="cards"><!-- gerado por script.js --></div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="sec alt" id="galeria">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="kicker">05 / Bastidores</span>
+      <h2>Dentro e fora <em>da tela</em></h2>
+      <p>Eventos de tecnologia, apresentações, treinos e quadra.</p>
+    </header>
+
+    <div class="filters reveal" role="tablist" aria-label="Filtrar fotos">
+      <button class="on" data-f="all">Tudo</button>
+      <button data-f="tech">Tech &amp; eventos</button>
+      <button data-f="esporte">Esporte</button>
+      <button data-f="palco">Palco &amp; movimento</button>
+    </div>
+
+    <div class="masonry reveal" id="masonry"><!-- gerado por script.js (array GALERIA) --></div>
   </div>
 </section>
 
@@ -159,7 +204,7 @@
 <section class="sec contact" id="contato">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <span class="kicker">04 / Próximo lance</span>
+      <span class="kicker">06 / Próximo lance</span>
       <h2>Bora fazer <em>acontecer?</em></h2>
       <p class="lead">Tem uma ideia, um processo para automatizar ou uma vaga em time? Manda a bola.</p>
       <ul class="links">
